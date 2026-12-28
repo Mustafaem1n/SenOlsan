@@ -1,0 +1,9 @@
+[Unit]
+Description=Her gece Günün Karesi yedeği
+
+[Timer]
+OnCalendar=*-*-* 04:15:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

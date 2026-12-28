@@ -1,43 +1,25 @@
-# Sen Olsan
+# Günün Karesi
 
-Gerçekten yaşanmış 30 anın içine gir, kararı sen ver, kim olduğunu perde açılınca öğren.
+İki kişilik fotoğraf uygulaması. Biri kare atar, diğeri aynı kamerayla karşılık verince ikisi birlikte açılır.
 
-## Telefonda aç
+- `app/`: iPhone ve Android uygulaması (Expo)
+- `server/`: kendi sunucunda çalışan servis (Node 24, SQLite)
+- `docs/`: tasarım ve plan
 
-1. Telefonuna **Expo Go** uygulamasını kur (App Store ya da Google Play).
-2. Telefon ve bilgisayar aynı Wi-Fi ağında olsun.
-3. Bu klasörde bir PowerShell penceresi aç ve şunu çalıştır:
+## Bilgisayarda deneme
 
-   ```powershell
-   npx expo start
-   ```
+```sh
+cd server && npm install && npm run kod && npm start
+cd app && npm install && npx expo run:ios
+```
 
-4. Çıkan karekodu okut. iPhone'da Kamera uygulamasıyla, Android'de Expo Go'nun içinden.
-
-Bağlanmazsa `npx expo start --tunnel` dene. Bu, bağlantıyı internet üzerinden kurar ve ilk seferde küçük bir araç yüklemek ister.
-
-Bilgisayarda görmek için açılan pencerede `w` tuşuna bas.
-
-## Klasörler
-
-| Yer | İçinde ne var |
-| --- | --- |
-| `src/data/` | 30 hikâyenin metinleri ve kaynakları, bölüm bölüm |
-| `src/scenes/` | 30 sahnenin katman katman çizimleri |
-| `src/components/` | Sahne motoru, perde, yıl sayacı, düğmeler |
-| `src/app/` | Ekranlar: karşılama, yol, hikâye, defter |
-| `src/state/` | İlerlemenin telefonda saklanması |
-
-## Bir metni değiştirmek
-
-`src/data/chapter1.ts` ile `chapter6.ts` arasındaki dosyalarda her hikâye tek bir blok. Kaydettiğinde telefondaki uygulama kendini yeniler.
+`npm run kod` ilk hesabın kodunu yazar. Simülatörde kamera olmadığı için uygulamayı `EXPO_PUBLIC_FAKE_CAMERA=1` ile başlat; bu ayar yalnız geliştirme derlemesinde çalışır.
 
 ## Kontroller
 
-```powershell
-npx tsc --noEmit
+```sh
+cd server && npm test && npm run typecheck
+cd app && npm run typecheck && npm run lint
 ```
 
-```powershell
-npx expo lint
-```
+Sunucuya kurulum: [server/deploy/KURULUM.md](server/deploy/KURULUM.md). Uygulamanın adı `app/app.json` içindeki `name` alanıdır.

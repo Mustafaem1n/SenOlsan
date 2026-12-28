@@ -1,0 +1,10 @@
+[Unit]
+Description=Günün Karesi yedeği
+
+[Service]
+Type=oneshot
+User=kare
+Group=kare
+WorkingDirectory=/opt/gunun-karesi
+Environment=DATA_DIR=/var/lib/gunun-karesi BACKUP_DIR=/var/backups/gunun-karesi
+ExecStart=/opt/node24/bin/node src/backup.ts

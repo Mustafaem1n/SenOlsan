@@ -1,0 +1,21 @@
+[Unit]
+Description=Günün Karesi
+After=network.target
+
+[Service]
+User=kare
+Group=kare
+WorkingDirectory=/opt/gunun-karesi
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=8787 DATA_DIR=/var/lib/gunun-karesi
+ExecStart=/opt/node24/bin/node src/main.ts
+Restart=always
+RestartSec=5
+StateDirectory=gunun-karesi
+StateDirectoryMode=0700
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

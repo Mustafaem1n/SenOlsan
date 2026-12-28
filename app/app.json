@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "Günün Karesi",
+    "slug": "gunun-karesi",
+    "scheme": "gununkaresi",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#141A33",
+    "ios": {
+      "bundleIdentifier": "app.gununkaresi.ikimiz",
+      "supportsTablet": false,
+      "infoPlist": { "CFBundleDevelopmentRegion": "tr" }
+    },
+    "android": {
+      "package": "app.gununkaresi.ikimiz",
+      "adaptiveIcon": {
+        "backgroundColor": "#141A33",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": ["android.permission.USE_EXACT_ALARM"],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.READ_EXTERNAL_STORAGE"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-secure-store", { "faceIDPermission": false }],
+      "expo-image",
+      "expo-font",
+      "expo-status-bar",
+      ["expo-splash-screen", { "backgroundColor": "#141A33", "image": "./assets/splash-icon.png", "imageWidth": 160 }],
+      ["expo-camera", {
+        "cameraPermission": "Günün karesini çekebilmen için kamera gerekiyor.",
+        "microphonePermission": false,
+        "recordAudioAndroid": false,
+        "barcodeScannerEnabled": false
+      }],
+      ["expo-notifications", { "enableRemoteNotifications": false, "color": "#E8C27A" }],
+      ["expo-media-library", {
+        "photosPermission": false,
+        "savePhotosPermission": "Aylık kolajı fotoğraflarına kaydetmek için izin gerekiyor."
+      }]
+    ],
+    "experiments": { "typedRoutes": true }
+  }
+}
